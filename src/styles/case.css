@@ -148,6 +148,14 @@
   color: var(--color-text-secondary);
 }
 
+/* One sentence under the pains that names the constraint */
+.case .context-note {
+  max-width: var(--measure);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--color-text);
+}
+
 .case .rail {
   display: flex;
   align-items: center;
@@ -448,4 +456,10 @@
   .case .outcome__text {
     grid-column: auto;
   }
+}
+
+/* A decision with a second tile under its screen (e.g. a schematic) */
+.case .feature__screens--wide {
+  display: grid;
+  gap: 8px;
 }

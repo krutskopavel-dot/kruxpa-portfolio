@@ -9,6 +9,7 @@ import ScreenTile from '../../components/case/ScreenTile.astro';
 import Feature from '../../components/case/Feature.astro';
 import CaseFooter from '../../components/case/CaseFooter.astro';
 import ActionDock from '../../components/ActionDock.astro';
+import timelineDot from '../../assets/cases/timeline-dot.svg';
 import '../../styles/case.css';
 
 import dashboard from '../../assets/cases/propeller/dashboard.png';
@@ -21,6 +22,8 @@ import addBooking from '../../assets/cases/propeller/add-booking.png';
 import bookingDetail from '../../assets/cases/propeller/booking-detail.png';
 import boatDetail from '../../assets/cases/propeller/boat-detail.png';
 import customerDetail from '../../assets/cases/propeller/customer-detail.png';
+import pricingRules from '../../assets/cases/propeller/pricing-rules.png';
+import pricingSchema from '../../assets/cases/propeller/pricing-schema.png';
 import mobile from '../../assets/cases/propeller/mobile.png';
 import brand from '../../assets/cases/propeller/brand.png';
 
@@ -34,7 +37,7 @@ const meta = [
 const tldr = [
   {
     label: '01 — Problem',
-    text: 'Boat rental companies juggled bookings, availability, customers and payments across separate tools — overlapping bookings and manual reports were part of the job.',
+    text: 'The rental company already ran on one system, but every task was buried in nested screens and modals — too slow for an agent who is on a call with the customer.',
   },
   {
     label: '02 — My part',
@@ -47,7 +50,7 @@ const tldr = [
 ];
 
 const pains = [
-  { title: 'Tools everywhere', text: 'Calendars, customer lists, spreadsheets and payments lived in different places.' },
+  { title: 'Screens inside screens', text: 'Everything was in one system, but each task ran through nested screens and modals.' },
   { title: 'Overlapping bookings', text: 'With no single view of availability, the same boat could be promised twice.' },
   { title: 'Reports by hand', text: 'Revenue and payments had to be pulled together manually.' },
 ];
@@ -88,14 +91,29 @@ const tensions = [
   ],
 ];
 
+const steps = [
+  {
+    title: 'The old system was the wireframe',
+    text: 'I went through the previous version with the owner, screen by screen, and used it as the starting point: what to keep and what slowed people down.',
+  },
+  {
+    title: 'Decided with the people who use it',
+    text: 'Problems and solutions were worked out with the owner and one of the sales agents, not through formal interviews.',
+  },
+  {
+    title: 'Pricing took the longest',
+    text: 'A price depends on the season and holidays. We settled on rules the owner sets up once and a price package per boat, so the price changes on its own.',
+  },
+];
+
 const outcomes = [
   {
     title: 'Fewer booking conflicts',
     text: 'A structured availability and reservation workflow reduced booking conflicts and manual errors.',
   },
   {
-    title: 'The whole day in one place',
-    text: 'Bookings, payments and reporting moved into one system, so daily operations got faster.',
+    title: 'A booking fits into a call',
+    text: 'Free boats, the customer and the price are at hand in one flow instead of nested screens and modals, so daily operations got faster.',
   },
   {
     title: 'Built to be resold',
@@ -104,6 +122,10 @@ const outcomes = [
   {
     title: 'Clearer numbers',
     text: 'Financial dashboards and reports gave owners more confidence in business decisions.',
+  },
+  {
+    title: 'What we didn’t measure',
+    text: 'No usage analytics were set up, so there are no numbers to quote. The two I would track: double bookings per month and the time from enquiry to a confirmed booking.',
   },
 ];
 ---
@@ -171,7 +193,7 @@ const outcomes = [
     <!-- 03 — Context -->
     <section class="section">
       <div class="text-block">
-        <SectionHead label="Context" title="A rental business runs on boats, slots and money — in too many tools." />
+        <SectionHead label="Context" title="A rental business runs on boats, slots and money — sold live, on a call." />
         <ol class="columns">
           {
             pains.map((pain, i) => (
@@ -183,6 +205,10 @@ const outcomes = [
             ))
           }
         </ol>
+        <p class="context-note">
+          All of this happened live, on a call with the customer: the agent had to find a free boat, look the customer
+          up and name a price while the person was waiting.
+        </p>
       </div>
       <ScreenTile
         image={boatsOverview}
@@ -247,11 +273,30 @@ const outcomes = [
       </div>
     </section>
 
+    <!-- How I worked -->
+    <section class="section section--text">
+      <SectionHead label="How I worked" title="Rebuilt from the old system, with the people who use it." />
+      <ol class="columns">
+        {
+          steps.map((step, i) => (
+            <li class="column">
+              <span class="rail" aria-hidden="true">
+                <img src={timelineDot.src} width="9" height="9" alt="" />
+              </span>
+              <span class="eyebrow">Step {String(i + 1).padStart(2, '0')}</span>
+              <h3 class="column__title">{step.title}</h3>
+              <p class="column__text">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
     <!-- 06 — Design decisions -->
     <section class="section section--features">
-      <SectionHead label="Design decisions" title="Four decisions that kept a busy day simple." align="center" />
+      <SectionHead label="Design decisions" title="Five decisions that kept a busy day simple." align="center" />
       <Feature
-        label="Decision 01 / 04"
+        label="Decision 01 / 05"
         title="Two ways to see bookings"
         text="Booking management involves two different needs: handling individual reservations and understanding the overall schedule. I designed table and calendar views around these tasks, so operators can switch perspective without switching tools."
         accent="violet"
@@ -271,7 +316,7 @@ const outcomes = [
         ]}
       />
       <Feature
-        label="Decision 02 / 04"
+        label="Decision 02 / 05"
         title="Availability apart from bookings"
         text="Operators check what’s free by day, time slot and location before they promise a trip — and book straight from the free slot."
         accent="violet"
@@ -285,7 +330,7 @@ const outcomes = [
         ]}
       />
       <Feature
-        label="Decision 03 / 04"
+        label="Decision 03 / 05"
         title="One form for a new booking"
         text="Add Booking walks through customer, notes and booking details. Picking an existing customer brings in their contacts, spend and class, so nothing is typed twice."
         accent="violet"
@@ -299,7 +344,7 @@ const outcomes = [
         ]}
       />
       <Feature
-        label="Decision 04 / 04"
+        label="Decision 04 / 05"
         title="The money lives on the booking"
         text="Price, discount, extra fees, payments and balance sit on the booking itself, next to the actions that move it forward — send the contract, send the handoff, take a payment."
         accent="violet"
@@ -312,6 +357,26 @@ const outcomes = [
           },
         ]}
       />
+      <Feature
+        label="Decision 05 / 05"
+        title="Prices that set themselves"
+        text="A price changes with the season and on holidays, and the agent has to name it on the call. The owner writes these rules once as a price package and puts boats on it. Each boat keeps its own prices in its profile, and the system works out the price for the chosen date."
+        accent="violet"
+        screens={[
+          {
+            image: pricingRules,
+            alt: 'Pricing: a list of price packages, the season and holiday rules of one package and the boats on it',
+            caption: 'Pricing rules — reconstructed',
+            glow: 'wideLeft',
+          },
+        ]}
+      >
+        <ScreenTile
+          image={pricingSchema}
+          alt="How a price is worked out: rules set once in a package, a package and own price per boat, the price for the chosen date"
+          format="board"
+        />
+      </Feature>
     </section>
 
     <!-- 07 — Records -->
