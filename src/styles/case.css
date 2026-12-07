@@ -80,6 +80,14 @@
   font-weight: 500;
   color: var(--color-text);
 }
+/* Link to the live product */
+.case .meta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.case .meta a:hover {
+  text-decoration-thickness: 2px;
+}
 
 /* TL;DR sheet */
 .case .tldr {

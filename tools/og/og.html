@@ -1,0 +1,183 @@
+<!doctype html>
+<!--
+  Link-preview cards (og:image), 1200×630, one per page: og.html?page=home|disio|artchain|propeller|yachtswaps.
+  `tools/og/build.sh` screenshots each one into public/og/. The cards use only what the homepage shows
+  in public (titles and the case covers), so nothing under NDA ends up in a preview.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Link preview card</title>
+    <style>
+      @font-face {
+        font-family: 'ABC Areal';
+        src: url('../../public/fonts/ABCAreal-Medium.woff2') format('woff2');
+        font-weight: 500;
+      }
+      @font-face {
+        font-family: 'ABC Areal Mono';
+        src: url('../../public/fonts/ABCArealMono-Medium.woff2') format('woff2');
+        font-weight: 500;
+      }
+      @font-face {
+        font-family: 'Young Serif';
+        src: url('../../public/fonts/YoungSerif-BoldItalic.woff2') format('woff2');
+        font-weight: 700;
+        font-style: italic;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        gap: 56px;
+        padding: 56px;
+        background: #f5f5f5;
+        color: #171717;
+        font: 500 20px/1.4 'ABC Areal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      /* Same crop of the logo sheet as the site header */
+      .brand__mark {
+        position: relative;
+        flex: none;
+        width: 66px;
+        height: 65px;
+        overflow: hidden;
+      }
+      .brand__mark img {
+        position: absolute;
+        left: -43.19%;
+        top: -0.12%;
+        width: 186.38%;
+        height: 100.61%;
+      }
+      .eyebrow {
+        font: 500 14px/20px 'ABC Areal Mono', ui-monospace, monospace;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #58646f;
+      }
+      .brand__role {
+        font-size: 19px;
+        line-height: 26px;
+      }
+
+      .title {
+        margin-top: 16px;
+        font-size: 54px;
+        line-height: 60px;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      .title em {
+        font-family: 'Young Serif', Georgia, serif;
+        font-weight: 700;
+        font-style: italic;
+        color: #0c3fee;
+      }
+
+      .cover {
+        flex: none;
+        width: 518px;
+        height: 518px;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #171717;
+      }
+      .cover img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cover--grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        border-radius: 0;
+        background: none;
+      }
+      .cover--grid img {
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <div class="brand">
+        <span class="brand__mark"><img src="../../src/assets/home/logo-mark.png" alt="" /></span>
+        <span>
+          <span class="eyebrow" style="display: block">Pavel Krutsko</span>
+          <span class="brand__role">Senior Product Designer</span>
+        </span>
+      </div>
+      <div>
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 class="title" id="title"></h1>
+      </div>
+    </div>
+    <div class="cover" id="cover"></div>
+
+    <script>
+      const home = '../../src/assets/home/';
+      const pages = {
+        home: {
+          eyebrow: 'Portfolio · kruxpa.xyz',
+          title: 'I design products that make complex work feel <em>clear.</em>',
+          covers: ['disio-cover.webp', 'artchain.png', 'propeller-cover.png', 'yachtswaps-cover.png'],
+        },
+        disio: {
+          eyebrow: 'Case study 01 · Enterprise AI · NDA',
+          title: 'Designing trustworthy enterprise AI',
+          covers: ['disio-cover.webp'],
+        },
+        artchain: {
+          eyebrow: 'Case study 02 · Artchain',
+          title: 'Designing trust into art management',
+          covers: ['artchain.png'],
+        },
+        propeller: {
+          eyebrow: 'Case study 03 · Propeller',
+          title: 'One system for running a boat rental business',
+          covers: ['propeller-cover.png'],
+        },
+        yachtswaps: {
+          eyebrow: 'Case study 04 · Yachtswaps',
+          title: 'Designing trust between strangers swapping yachts',
+          covers: ['yachtswaps-cover.png'],
+        },
+      };
+
+      const page = pages[new URLSearchParams(location.search).get('page')] ?? pages.home;
+      document.getElementById('eyebrow').textContent = page.eyebrow;
+      document.getElementById('title').innerHTML = page.title;
+      const cover = document.getElementById('cover');
+      cover.classList.toggle('cover--grid', page.covers.length > 1);
+      cover.innerHTML = page.covers.map((file) => `<img src="${home}${file}" alt="" />`).join('');
+    </script>
+  </body>
+</html>

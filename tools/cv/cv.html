@@ -1,0 +1,448 @@
+<!doctype html>
+<!--
+  Source of the CV. `tools/cv/build.sh` prints it to public/Pavel_Krutsko_Senior_Product_Designer_CV.pdf
+  with headless Chrome, so the PDF carries real fonts and a clean text layer in reading order
+  (role → dates → bullets), which is what ATS parsers and "copy text" rely on.
+  The layout follows the Figma CV (Test → page CV, 269:26301): A4, 44pt margins, labels at 44pt,
+  content at 176pt. Edit the text here, then run the build script.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pavel Krutsko — Senior Product Designer — CV</title>
+    <meta name="author" content="Pavel Krutsko" />
+    <style>
+      @font-face {
+        font-family: 'ABC Areal';
+        src: url('../../public/fonts/ABCAreal-Regular.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'ABC Areal';
+        src: url('../../public/fonts/ABCAreal-Medium.woff2') format('woff2');
+        font-weight: 500;
+      }
+      /* The site only ships the Medium mono; the CV sets its small mono text in Regular when the
+         font is installed on this machine. */
+      @font-face {
+        font-family: 'ABC Areal Mono';
+        src:
+          local('ABC Areal Mono Regular'),
+          local('ABCArealMono-Regular'),
+          url('../../public/fonts/ABCArealMono-Medium.woff2') format('woff2');
+        font-weight: 400;
+      }
+
+      @page {
+        size: 595pt 842pt;
+        margin: 0;
+      }
+
+      :root {
+        --ink: #111111;
+        --text: #2b2b2b;
+        --grey: #595959;
+        --rule: #d9d9d9;
+        --link: #1c3ee5;
+        --sans: 'ABC Areal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --mono: 'ABC Areal Mono', ui-monospace, Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        font: 400 9.5pt/14.5pt var(--sans);
+        color: var(--text);
+        font-kerning: normal;
+        font-variant-ligatures: none;
+      }
+
+      .page {
+        position: relative;
+        width: 595pt;
+        height: 842pt;
+        padding: 0 44pt;
+        overflow: hidden;
+        break-after: page;
+      }
+      .page:last-child {
+        break-after: auto;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .mono {
+        font: 400 8pt/12pt var(--mono);
+      }
+
+      /* Page 1 head: name and title on the left, contacts on the right */
+      .head {
+        display: flex;
+        justify-content: space-between;
+        height: 126pt;
+      }
+      .head__name {
+        padding-top: var(--name-top);
+        font: 500 30pt/36pt var(--sans);
+        letter-spacing: var(--name-tracking);
+        color: var(--ink);
+      }
+      .head__title {
+        margin-top: var(--title-top);
+        font: 400 12pt/16pt var(--sans);
+        color: var(--grey);
+      }
+      .head__contact {
+        padding-top: var(--contact-top);
+        text-align: right;
+        font-style: normal;
+      }
+      .head__contact a.link {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 1.5pt;
+        text-decoration-thickness: 0.5pt;
+      }
+      /* "  ·  " as in the Figma text: two spaces, a middle dot, two spaces */
+      .dot {
+        white-space: pre;
+        color: var(--grey);
+      }
+
+      /* Running head of the following pages */
+      .running {
+        display: flex;
+        justify-content: space-between;
+        height: 88pt;
+        padding-top: var(--running-top);
+        color: var(--grey);
+      }
+
+      /* A section: mono label in the left column, content from 176pt */
+      .section {
+        display: grid;
+        grid-template-columns: 132pt 1fr;
+        border-top: 1pt solid var(--rule);
+        padding: var(--section-top) 0 var(--section-bottom);
+      }
+      .label {
+        padding-top: var(--label-top);
+        font: 400 7.5pt/12pt var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--grey);
+      }
+
+      /* One job */
+      .job + .job {
+        margin-top: var(--job-gap);
+      }
+      .job__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .job__title {
+        font: 400 11pt/14.5pt var(--sans);
+        letter-spacing: -0.005em;
+        color: var(--ink);
+      }
+      .job__title b {
+        font-weight: 500;
+      }
+      .job__when {
+        text-align: right;
+        color: var(--grey);
+        height: 14.5pt; /* the second line ("Part-time") hangs below without moving the title */
+      }
+      .job__body {
+        margin-top: var(--body-top);
+      }
+      .job--note .job__body {
+        margin-top: var(--body-top-note);
+      }
+      .job ul {
+        list-style: none;
+      }
+      .job li {
+        padding-left: 14.2pt;
+        text-indent: -8.7pt;
+      }
+      /* The text must follow <li> with no whitespace, or a stray space widens the first line */
+      .job li::before {
+        content: '• ';
+        display: inline-block;
+        width: 8.7pt;
+        text-indent: 0;
+        white-space: pre;
+      }
+      .earlier .job + .job {
+        margin-top: var(--job-gap-earlier);
+      }
+
+      /* Core expertise: two columns of dot-separated lists */
+      .skills {
+        display: grid;
+        grid-template-columns: 177.5pt 177.5pt;
+        column-gap: 20pt;
+        row-gap: var(--skills-gap);
+      }
+      .skills h3,
+      .school {
+        font: 500 9.5pt/14.5pt var(--sans);
+        color: var(--ink);
+      }
+      .skills p {
+        margin-top: var(--skills-list-top);
+      }
+      .list span {
+        white-space: nowrap;
+      }
+      .degree {
+        margin-top: var(--degree-top);
+      }
+
+      /* Offsets that put every baseline where the Figma layout has it */
+      :root {
+        --name-top: 42.5pt;
+        --name-tracking: -0.02em;
+        --title-top: 3.8pt;
+        --contact-top: 50.5pt;
+        --running-top: 44.5pt;
+        --section-top: 13.3pt;
+        --section-bottom: 21.2pt;
+        --label-top: 0pt;
+        --job-gap: 16.2pt;
+        --job-gap-earlier: 12.3pt;
+        --body-top: 2.5pt;
+        --body-top-note: 14pt;
+        --skills-gap: 16.5pt;
+        --skills-list-top: 3.5pt;
+        --degree-top: 2.5pt;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="head">
+        <div>
+          <h1 class="head__name">Pavel Krutsko</h1>
+          <p class="head__title">Senior Product Designer — UX, UI, Enterprise &amp; AI Products</p>
+        </div>
+        <address class="head__contact mono">
+          Prague, Czech Republic<br />
+          <a href="mailto:krutsko.pavel@gmail.com">krutsko.pavel@gmail.com</a><br />
+          <a href="tel:+420739998097">+420 739 998 097</a><br />
+          <a class="link" href="https://www.linkedin.com/in/pavel-krutsko/">LinkedIn</a><span class="dot">  ·  </span><a
+            class="link"
+            href="https://kruxpa.xyz"
+            >Portfolio</a
+          >
+        </address>
+      </header>
+
+      <section class="section">
+        <h2 class="label">Profile</h2>
+        <p>
+          Senior Product Designer with 6 years of experience across B2B, B2C and enterprise products. End-to-end across
+          discovery, research, complex workflows, polished UI, design systems and delivery. Recent focus on enterprise
+          SaaS and AI-powered products, with hands-on collaboration with Engineering and growing involvement in
+          production implementation through AI-assisted coding.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="label">Experience</h2>
+        <div>
+          <article class="job">
+            <div class="job__head">
+              <h3 class="job__title"><b>Senior Product Designer</b><span class="dot">  ·  </span>MSD</h3>
+              <p class="job__when mono">Oct 2025 – Present</p>
+            </div>
+            <ul class="job__body">
+              <li>Own end-to-end design of enterprise products, from discovery and workflow definition through UI,
+                validation and delivery.
+              </li>
+              <li>Design data-heavy B2B experiences involving role-based access, permissions, integrations and multiple
+                user types.
+              </li>
+              <li>Shape AI-powered experiences combining enterprise knowledge, connected data sources and conversational
+                interfaces.
+              </li>
+              <li>Translate ambiguous business and technical requirements into clear information architecture and scalable
+                interaction patterns; collaborate with Engineering through implementation and production releases using
+                VS Code, Codex and Claude Code.
+              </li>
+            </ul>
+          </article>
+
+          <article class="job job--note">
+            <div class="job__head">
+              <h3 class="job__title"><b>Senior UX/UI Designer</b><span class="dot">  ·  </span>Bell &amp; Hurry (Trask)</h3>
+              <p class="job__when mono">Mar 2026 – Present<br />Part-time</p>
+            </div>
+            <ul class="job__body">
+              <li>Deliver UX/UI design for enterprise clients in banking, leasing and insurance, including ČSOB Leasing,
+                PPF banka and Generali Česká pojišťovna.
+              </li>
+              <li>Run UX audits, user interviews and UX workshops with client stakeholders to find usability problems and
+                agree on product priorities.
+              </li>
+              <li>Build AI-assisted prototypes to test concepts quickly, then turn the findings into clear flows and
+                production-ready UI.
+              </li>
+            </ul>
+          </article>
+
+          <article class="job job--note">
+            <div class="job__head">
+              <h3 class="job__title"><b>Product Designer</b><span class="dot">  ·  </span>QUBIX</h3>
+              <p class="job__when mono">May 2025 – Apr 2026<br />Part-time</p>
+            </div>
+            <ul class="job__body">
+              <li>Led UX/UI redesigns for consumer and business products, including a high-traffic mobile application and
+                retail/POS workflows.
+              </li>
+              <li>Combined stakeholder interviews, product analysis and prototyping with production-ready UI, reusable
+                components and direct developer collaboration.
+              </li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job__head">
+              <h3 class="job__title"><b>Product Designer</b><span class="dot">  ·  </span>IGUANA</h3>
+              <p class="job__when mono">Oct 2022 – May 2025</p>
+            </div>
+            <ul class="job__body">
+              <li>Designed SaaS platforms, marketplaces, CRM, booking and management products across B2B and B2C
+                environments.
+              </li>
+              <li>Worked across discovery, UX architecture, interaction and visual design, research, usability testing and
+                product audits.
+              </li>
+              <li>Created scalable design systems and reusable component libraries while partnering closely with Product
+                Managers and Engineers.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="page">
+      <header class="running mono">
+        <p>Pavel Krutsko<span class="dot">  ·  </span>Senior Product Designer</p>
+        <p><a href="mailto:krutsko.pavel@gmail.com">krutsko.pavel@gmail.com</a></p>
+      </header>
+
+      <section class="section earlier">
+        <h2 class="label">Earlier experience</h2>
+        <div>
+          <article class="job job--note">
+            <div class="job__head">
+              <h3 class="job__title">
+                <b>Lead UX/UI &amp; Product Designer</b><span class="dot">  ·  </span>BlockCzech
+              </h3>
+              <p class="job__when mono">Apr 2023 – Jun 2024<br />Part-time</p>
+            </div>
+            <p class="job__body">
+              Led product design for Web3 and fintech products from concept to launch; defined flows, visual direction
+              and design-system foundations, and ran UX audits.
+            </p>
+          </article>
+
+          <article class="job job--note">
+            <div class="job__head">
+              <h3 class="job__title"><b>UX/UI Designer</b><span class="dot">  ·  </span>Lyte</h3>
+              <p class="job__when mono">May 2022 – Aug 2022<br />Part-time</p>
+            </div>
+            <p class="job__body">
+              Designed ticketing product features, advertising-integrated experiences and partner landing pages, using
+              product analytics to support iteration.
+            </p>
+          </article>
+
+          <article class="job">
+            <div class="job__head">
+              <h3 class="job__title"><b>UX/UI Designer</b><span class="dot">  ·  </span>Etheric</h3>
+              <p class="job__when mono">Sep 2020 – May 2022</p>
+            </div>
+            <p class="job__body">
+              Designed fintech and crypto products across desktop and mobile, including onboarding and investment flows;
+              built prototypes, production UI and early design systems.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="label">Core expertise</h2>
+        <div class="skills">
+          <div>
+            <h3>Product &amp; UX</h3>
+            <p class="list">
+              <span>End-to-end product design ·</span> <span>Discovery ·</span> <span>Product thinking ·</span>
+              <span>UX/UI ·</span> <span>Interaction design ·</span> <span>Information architecture ·</span>
+              <span>User journeys ·</span> <span>Workflow design</span>
+            </p>
+          </div>
+          <div>
+            <h3>Research &amp; Validation</h3>
+            <p class="list">
+              <span>User research ·</span> <span>Stakeholder interviews ·</span> <span>UX audits ·</span>
+              <span>Usability testing ·</span> <span>A/B testing ·</span> <span>Surveys ·</span>
+              <span>Product analytics ·</span> <span>Workshops</span>
+            </p>
+          </div>
+          <div>
+            <h3>Systems &amp; Enterprise</h3>
+            <p class="list">
+              <span>Design systems ·</span> <span>Atomic Design ·</span> <span>Components ·</span>
+              <span>Design tokens ·</span> <span>Responsive design ·</span> <span>Accessibility ·</span>
+              <span>Enterprise SaaS ·</span> <span>RBAC ·</span> <span>CRM ·</span> <span>POS</span>
+            </p>
+          </div>
+          <div>
+            <h3>AI &amp; Development</h3>
+            <p class="list">
+              <span>AI-powered products ·</span> <span>Conversational UX ·</span> <span>AI-assisted development ·</span>
+              <span>HTML ·</span> <span>CSS ·</span> <span>JavaScript ·</span> <span>React ·</span> <span>Git ·</span>
+              <span>Frontend implementation</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="label">Tools</h2>
+        <p class="list">
+          <span>Figma ·</span> <span>FigJam ·</span> <span>Framer ·</span> <span>VS Code ·</span> <span>Codex ·</span>
+          <span>Claude Code ·</span> <span>Git / GitHub ·</span> <span>Jira ·</span> <span>Confluence ·</span>
+          <span>Notion ·</span> <span>Miro ·</span> <span>Mural ·</span> <span>Adobe Creative Suite ·</span>
+          <span>Google Analytics</span>
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="label">Education</h2>
+        <div>
+          <p class="school">Belarusian State University of Informatics and Radioelectronics (BSUIR)</p>
+          <p class="degree">Engineer’s Degree in IT Engineering</p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

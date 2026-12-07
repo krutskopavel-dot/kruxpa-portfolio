@@ -27,7 +27,7 @@ const meta = [
   { label: 'Role', value: 'Senior Product Designer, design lead' },
   { label: 'Scope', value: 'Admin, verification, marketplace, design system' },
   { label: 'Platform', value: 'B2B, B2C web app + public marketplace' },
-  { label: 'Status', value: 'Live · art-chain.io' },
+  { label: 'Status', value: 'Live', link: { label: 'art-chain.io', href: 'https://art-chain.io' } },
 ];
 
 const tldr = [
@@ -120,6 +120,7 @@ const outcomes = [
 
 <Base
   title="Artchain — Designing trust into art management · Pavel Krutsko"
+  image="/og/artchain.jpg"
   description="A blockchain platform where museums and galleries manage, verify and protect artworks — built for people who are experts in art, not in crypto."
 >
   <Header />
@@ -140,7 +141,17 @@ const outcomes = [
             meta.map((row) => (
               <div class="meta__row">
                 <dt class="eyebrow">{row.label}</dt>
-                <dd>{row.value}</dd>
+                <dd>
+                  {row.value}
+                  {'link' in row && (
+                    <>
+                      {' · '}
+                      <a href={row.link.href} target="_blank" rel="noopener noreferrer">
+                        {row.link.label}
+                      </a>
+                    </>
+                  )}
+                </dd>
               </div>
             ))
           }

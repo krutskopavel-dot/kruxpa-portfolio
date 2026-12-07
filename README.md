@@ -20,6 +20,9 @@ npm run build    # static output in dist/
 - `src/site.ts` — name, contact links, CV file
 - `showreel/` — original prototype of the hero showreel (the site uses `src/components/Showreel.astro`)
 - `tools/video-fx/` — local tool for the portrait loop video
+- `tools/cv/` — source of the CV: edit `cv.html`, run `tools/cv/build.sh` to print `public/…_CV.pdf` with headless Chrome
+- `tools/og/` — link-preview cards: `tools/og/build.sh` screenshots `og.html` into `public/og/` (one per page, set with the `image` prop of `Base.astro`)
+- `middleware.ts` — password gate for the NDA case (Vercel only); shows a short summary and how to ask for access
 
 ## Fonts
 

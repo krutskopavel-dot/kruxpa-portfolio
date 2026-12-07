@@ -8,7 +8,8 @@ export const site = {
   experienceSince: '2020-09-12',
   // "Contact Me" buttons open LinkedIn
   contactUrl: 'https://www.linkedin.com/in/pavel-krutsko/',
-  // Exported from Figma (Test → CV page, 269:26301); re-export both A4 frames and merge to update.
+  // Built from tools/cv/cv.html by tools/cv/build.sh (real fonts and a clean text layer for ATS).
+  // Don't export it from Figma: Figma writes the text as Type3 glyphs, which parsers read as broken words.
   cvUrl: '/Pavel_Krutsko_Senior_Product_Designer_CV.pdf',
   location: 'Prague, Czechia',
   timeZone: 'Europe/Prague',

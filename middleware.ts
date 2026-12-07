@@ -10,6 +10,14 @@ export const config = { matcher: ['/work/disio', '/work/disio/:path*'] };
 const COOKIE = 'nda_disio';
 const MAX_AGE = 60 * 60 * 24 * 30;
 
+// Shown on the gate so a visitor without the password can ask for one (same as src/site.ts).
+const SITE = 'https://kruxpa.xyz';
+const LINKEDIN = 'https://www.linkedin.com/in/pavel-krutsko/';
+const REQUEST_ACCESS =
+  'mailto:krutsko.pavel@gmail.com' +
+  '?subject=' + encodeURIComponent('DISio case study — access request') +
+  '&body=' + encodeURIComponent('Hi Pavel,\n\nCould you share the password for the DISio case study?\n\nName / company: ');
+
 declare const process: { env: Record<string, string | undefined> };
 
 async function sha256(text: string): Promise<string> {
@@ -67,6 +75,8 @@ function gate(wrong: boolean): Response {
 }
 
 // Standalone page in the site's look: page background, ABC Areal, mono label, ink button.
+// It says what the case is about (only what the homepage already says in public) and how to get
+// the password, so the visitor isn't left at a dead end.
 const page = (wrong: boolean) => `<!doctype html>
 <html lang="en">
 <head>
@@ -74,6 +84,14 @@ const page = (wrong: boolean) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>DISio — Protected case study · Pavel Krutsko</title>
+<meta name="description" content="Workspaces, governed AI context and source lineage for an enterprise AI product. The case study is under NDA and opens with a password.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DISio — Designing trustworthy enterprise AI · Pavel Krutsko">
+<meta property="og:description" content="Workspaces, governed AI context and source lineage for an enterprise AI product. Under NDA — opens with a password.">
+<meta property="og:image" content="${SITE}/og/disio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <style>
   @font-face { font-family: 'ABC Areal'; src: url('/fonts/ABCAreal-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
@@ -86,9 +104,9 @@ const page = (wrong: boolean) => `<!doctype html>
     font: 400 16px/24px 'ABC Areal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  main { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 24px; text-align: center; }
+  main { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 24px; padding: 32px 0; text-align: center; }
   .eyebrow { font: 500 12px/16px 'ABC Areal Mono', ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #5f6b76; }
-  h1 { margin: 0; font-weight: 500; font-size: 32px; line-height: 38px; letter-spacing: -.02em; }
+  h1 { margin: 0; font-weight: 500; font-size: 32px; line-height: 38px; letter-spacing: -.02em; text-wrap: balance; }
   p { margin: 0; color: #58646f; }
   /* Same ghost tray as the button groups on the site */
   form { display: flex; gap: 8px; padding: 8px; border-radius: 12px; background: rgba(0,0,0,.05); }
@@ -120,13 +138,26 @@ const page = (wrong: boolean) => `<!doctype html>
   button[type='submit']:hover { background: #2a2a2a; }
   .error { color: #c0392b; font-size: 14px; line-height: 20px; }
   a { color: #58646f; font-size: 14px; line-height: 20px; }
+  /* What the case is: label + value rows, as in the case study header */
+  .facts { margin: 0; border-bottom: 1px solid #e6e6e3; text-align: left; }
+  .facts div { display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-top: 1px solid #e6e6e3; }
+  .facts dt { flex: none; width: 96px; }
+  .facts dd { margin: 0; font-weight: 500; color: #171717; }
+  .ask { font-size: 14px; line-height: 20px; }
+  .ask a { color: #171717; text-underline-offset: 3px; }
+  .ask a:hover { text-decoration-thickness: 2px; }
 </style>
 </head>
 <body>
 <main>
   <span class="eyebrow">Case study 01 — DISio · NDA</span>
-  <h1>This case study is password protected</h1>
-  <p>The project is under NDA. Enter the password you received, or ask me for one.</p>
+  <h1>Designing trustworthy enterprise AI</h1>
+  <p>Workspaces, governed AI context and source lineage for an enterprise AI product. The project is under NDA, so the full case study opens with a password.</p>
+  <dl class="facts">
+    <div><dt class="eyebrow">Role</dt><dd>Senior Product Designer</dd></div>
+    <div><dt class="eyebrow">Timeline</dt><dd>2025–2026</dd></div>
+    <div><dt class="eyebrow">Inside</dt><dd>The problem, four design decisions, how I worked and the outcome</dd></div>
+  </dl>
   <form method="post"${wrong ? ' class="error-state"' : ''}>
     <div class="field">
       <input id="password" type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required autofocus${wrong ? ' aria-invalid="true"' : ''}>
@@ -138,6 +169,7 @@ const page = (wrong: boolean) => `<!doctype html>
     <button type="submit">Open case</button>
   </form>
   ${wrong ? '<p class="error" role="alert">Wrong password, try again.</p>' : ''}
+  <p class="ask">No password? <a href="${REQUEST_ACCESS}">Request access by email</a> or <a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">message me on LinkedIn</a>.</p>
   <a href="/">← Back to the homepage</a>
 </main>
 <script>

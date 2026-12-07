@@ -6,9 +6,15 @@ import Loader from '../components/Loader.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** Link-preview card, a file in public/og (made by tools/og/build.sh) */
+  image?: string;
 }
 
-const { title = `${site.name} — ${site.role}`, description = site.description } = Astro.props;
+const { title = `${site.name} — ${site.role}`, description = site.description, image = '/og/home.jpg' } = Astro.props;
+
+// Absolute URLs: link previews (LinkedIn, Slack, Telegram) don't resolve relative ones.
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const imageUrl = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -18,8 +24,16 @@ const { title = `${site.name} — ${site.role}`, description = site.description 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <!-- Intro loader: first page of the session only; decided before paint to avoid a flash -->
     <script is:inline>

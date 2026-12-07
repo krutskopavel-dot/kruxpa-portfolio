@@ -28,7 +28,7 @@ const meta = [
   { label: 'Role', value: 'Product Designer' },
   { label: 'Scope', value: 'Redesign, brand, responsive web app, design system on MUI' },
   { label: 'Timeline', value: 'May 2024 – Jan 2025 · Iguana' },
-  { label: 'Status', value: 'Live · getonpropeller.com' },
+  { label: 'Status', value: 'Live', link: { label: 'getonpropeller.com', href: 'https://getonpropeller.com' } },
 ];
 
 const tldr = [
@@ -110,6 +110,7 @@ const outcomes = [
 
 <Base
   title="Propeller — One system for boat rental businesses · Pavel Krutsko"
+  image="/og/propeller.jpg"
   description="A B2B platform where charter companies manage their fleet, availability, bookings, customers and payments — designed to be resold to other rental businesses."
 >
   <Header />
@@ -130,7 +131,17 @@ const outcomes = [
             meta.map((row) => (
               <div class="meta__row">
                 <dt class="eyebrow">{row.label}</dt>
-                <dd>{row.value}</dd>
+                <dd>
+                  {row.value}
+                  {'link' in row && (
+                    <>
+                      {' · '}
+                      <a href={row.link.href} target="_blank" rel="noopener noreferrer">
+                        {row.link.label}
+                      </a>
+                    </>
+                  )}
+                </dd>
               </div>
             ))
           }
